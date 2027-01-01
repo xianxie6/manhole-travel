@@ -22,10 +22,39 @@
     <meta name="twitter:image" content="https://xianxie6.github.io/manhole-travel/shanghai.jpg" />
     <meta name="twitter:image:alt" content="戴着头灯的鼹鼠从上海外滩的井盖下探出头" />
     <link rel="icon" href="./lid.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="./art/orbit-earth.webp" fetchpriority="high" />
     <script type="module" crossorigin src="./assets/index-B_lKmQH2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/street-BKkz4a_t.js">
     <link rel="modulepreload" crossorigin href="./assets/geo-LOqsbWt0.js">
+    <script>
+      'use strict'
+      if (!location.hash) {
+        for (const href of ["./assets/three-B-WG38o_.js","./assets/globe-EAWJ4w6b.js","./assets/shell-CLkfuxO7.js","./assets/upload-eW-FCSiN.js","./assets/shot-Cn4j-aVW.js"]) {
+          const link = document.createElement('link')
+          link.rel = 'modulepreload'
+          link.crossOrigin = 'anonymous'
+          link.fetchPriority = 'high'
+          link.href = href
+          document.head.append(link)
+        }
+        function preload(name) {
+          const link = document.createElement('link')
+          link.rel = 'preload'
+          if (typeof createImageBitmap === 'function') {
+            link.as = 'fetch'
+            link.crossOrigin = 'anonymous'
+          } else {
+            link.as = 'image'
+          }
+          link.fetchPriority = name.startsWith('orbit-') ? 'high' : 'auto'
+          link.href = './art/' + name + '.webp'
+          document.head.append(link)
+        }
+        ["orbit-earth","orbit-cloud","orbit-lights","orbit-depth","orbit-height"].forEach(preload)
+        document.addEventListener('DOMContentLoaded', () => {
+          ["steel","bluestone","basalt","estuaries","bund-air","curtain","courses","courts","arcade"].forEach(preload)
+        }, { once: true })
+      }
+    </script>
     <link rel="stylesheet" crossorigin href="./assets/index-BIC3FVoi.css">
   </head>
   <body>
