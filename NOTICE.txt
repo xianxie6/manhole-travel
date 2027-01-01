@@ -1,0 +1,70 @@
+井盖旅行社 · 全球管网
+城市名称、位置和国家或地区代码来自 GeoNames https://www.geonames.org/export/
+按 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ 使用。筛选部分地点，调整译名与顺序，简化坐标。雄安使用容城代表点。
+站号、管网、街区、时长和故事均为游戏设计，与实际市政设施无关。
+
+上海下潜镜头
+basalt、estuaries、bund-air、curtain 为本项目使用 OpenAI 图像生成制作的岩石、远景与幕墙纹理。上海地标、轨道、井盖浮雕与地下站由程序构造。城市比例与路线均经游戏化处理。片段在本地实时渲染。
+
+街区细节
+courses、rooms、courts、arcade 为本项目使用 OpenAI 图像生成制作的石材、橱窗内景、街坊屋顶和历史立面材质。街景建筑、地标、行人、船只与井盖由程序构造。天空、水面、玻璃和窗内景随实时相机变化。城市景观是为游戏设计的艺术化组合。
+
+地球剖面与全图的影像来源
+NASA Earth Observatory / NASA Goddard Space Flight Center
+地表采用 Blue Marble Next Generation 2004 年 7 月合成影像。Reto Stöckli, NASA/GSFC.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+海陆高程采用 NASA Earth Observatory 发布的 GEBCO_08 地形与水深产品。
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/
+夜光采用 Black Marble 2016 灰度图。NASA Earth Observatory, Joshua Stevens. Suomi NPP VIIRS data by Miguel Román, NASA GSFC.
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+云层采用 Blue Marble (2002) 的云层合成图。NASA GSFC, Reto Stöckli and Robert Simmon.
+https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+原资源 Visible Earth 57747，cloud_combined_8192.tif。取自下列公开镜像，原始 TIFF 的 SHA-256 为 d137775d8966ab8d443fd5126dc6e7ad72072bc1ed50555c5818d221735daf0f。
+https://raw.githubusercontent.com/voltura/voltura-worlds/main/assets/orbit/earth-clouds-8192.tif
+游戏使用缩小并转为 WebP 的版本，实时模拟照明、云影、地壳剖开、管道层和线路。各时段影像经过艺术处理。游戏中的城市连接、地下构造与旅程时长均为虚构。这些数据来源机构未参与游戏制作或推广。
+
+Three.js r180
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+fflate 0.8.4
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
