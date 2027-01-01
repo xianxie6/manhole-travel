@@ -1,0 +1,355 @@
+/* The game's two title positions are the clear corners of each camera composition. */
+.or-home {
+  --paper: #fff9ed;
+  --signal: #ffae38;
+  --starlight: #afbccd;
+  --night: #020713;
+  --x0: max(4.45vw, env(safe-area-inset-left), 20px);
+  --y0: max(3.72dvh, env(safe-area-inset-top), 14px);
+}
+.or-home:not([data-map='plan']):after {
+  background: none;
+}
+.or-home .or-standby {
+  padding: 0;
+  background: #020713;
+}
+.or-home:not([data-map='plan']) :is(.or-scale, .or-keel),
+.or-home[data-map='plan'] .trip-switch,
+.or-home[data-plane='rail'] .opening-tools [data-act='all'],
+.or-home[data-menu] .opening-tools [data-act='all'] {
+  display: none;
+}
+.opening-title,
+.opening-tools {
+  position: absolute;
+  top: var(--y0);
+  display: flex;
+  align-items: center;
+  z-index: 6;
+  color: var(--paper);
+  filter: drop-shadow(0 1px 4px #0007);
+}
+.opening-title {
+  left: var(--x0);
+}
+.opening-title button {
+  font-size: clamp(19px, min(2.03vw, 3.61dvh), 48px);
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+}
+.opening-title b {
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: skewX(-11deg);
+  letter-spacing: 0.008em;
+  -webkit-text-stroke: 0.038em;
+}
+.opening-title .engraving {
+  height: 1.26em;
+  width: 1.26em;
+  color: var(--signal);
+}
+.opening-tools {
+  right: max(3.22vw, env(safe-area-inset-right), 16px);
+  gap: 0.42em;
+}
+.opening-tools button,
+.trip-alts button {
+  display: grid;
+  place-items: center;
+  width: max(44px, 2.6em);
+  height: max(44px, 2.6em);
+}
+.opening-tools svg {
+  height: 1.45em;
+  width: 1.45em;
+}
+.or-home:not([data-menu]) .trip-switch .icon,
+.or-home[data-menu] .trip-switch svg:first-child {
+  display: none;
+}
+.or-home[data-plane='rail'] .opening-title {
+  top: auto;
+  bottom: max(4.45dvh, env(safe-area-inset-bottom), 20px);
+  left: var(--x0);
+}
+.or-home :is(.opening-title, .opening-tools, .or-layer) {
+  transition: opacity 0.21s;
+}
+.or-home[data-flying] :is(.opening-title, .or-layer),
+.or-home[data-menu] .or-layer,
+.or-home.or-diving > :not(.or-scene) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.or-home[data-menu] .opening-title {
+  visibility: visible;
+  opacity: 1;
+  top: var(--y0);
+  bottom: auto;
+  left: var(--x0);
+}
+.or-home[data-menu] .or-scene {
+  cursor: default;
+}
+.or-home[data-map='plan'] .opening-title button {
+  font-size: clamp(18px, 2.68dvh, 34px);
+}
+.or-home[data-menu]:after {
+  background: linear-gradient(90deg, transparent 52%, #02071322 56%, #020713ed 69%, var(--night) 99%);
+}
+.trip-sheet[hidden] {
+  display: none;
+}
+.trip-sheet {
+  position: absolute;
+  z-index: 5;
+  left: 68%;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-48%);
+  color: var(--paper);
+  font-size: clamp(18px, min(1.72vw, 3.14dvh), 40px);
+  animation: trip-appear 0.29s ease both;
+}
+@keyframes trip-appear {
+  from {
+    opacity: 0;
+    transform: translate(12px, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -48%);
+  }
+}
+.trip-major {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  text-align: left;
+  color: var(--signal);
+  font-size: 1.54em;
+  font-weight: 620;
+  width: 100%;
+  border-bottom: 1px solid #9aabc367;
+  line-height: 1.23;
+  padding: 0 0 0.73em;
+  white-space: nowrap;
+}
+.trip-major svg {
+  width: 0.78em;
+  height: 0.78em;
+  margin-top: 0.21em;
+}
+.trip-major svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.trip-major small {
+  display: block;
+  font-size: 0.445em;
+  letter-spacing: 0.048em;
+  font-weight: 550;
+  color: var(--starlight);
+  margin-top: 0.56em;
+  white-space: normal;
+}
+.trip-entries {
+  padding: 0.72em 0 0.5em;
+}
+.trip-sheet .or-link {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.02em;
+  min-height: 44px;
+  height: 2.39em;
+  font-size: 1em;
+  width: 100%;
+  color: inherit;
+  padding: 0;
+}
+.trip-sheet .or-link b {
+  font-weight: 550;
+  letter-spacing: 0.096em;
+  white-space: nowrap;
+}
+.trip-sheet .or-link svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: inherit;
+}
+.trip-alts {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border-top: 1px solid #9aabc345;
+  padding: 0.66em 0 0;
+  align-items: center;
+  color: var(--starlight);
+  font-size: 0.876em;
+}
+.trip-alts svg {
+  width: 1.03em;
+  height: 1.03em;
+}
+.trip-alts button:first-child {
+  margin-left: -0.7em;
+}
+.trip-alts button:last-child {
+  margin-right: -0.7em;
+}
+.or-home :is(.opening-title, .trip-sheet, .opening-tools) button:is(:hover, :focus-visible) {
+  color: var(--signal);
+}
+.or-home :is(.opening-title, .trip-sheet, .opening-tools) .trip-major:hover {
+  color: #ffd788;
+}
+.or-home:not([data-map='plan']) .or-port.current {
+  color: var(--paper);
+  font-weight: 630;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 8px #000a;
+  letter-spacing: 0.025em;
+}
+.or-home:not([data-map='plan']) .or-port.current svg {
+  stroke: var(--paper);
+  filter: drop-shadow(0 1px 2px #0007);
+}
+.or-home:not([data-map='plan']) .or-port.current circle:first-of-type {
+  stroke: var(--signal);
+  fill: #22150688;
+  stroke-width: 2;
+}
+.or-home:not([data-map='plan']) .or-port.current circle:last-child {
+  fill: #ffcb65;
+  filter: drop-shadow(0 0 4px #ff9600);
+}
+.or-home:not([data-map='plan']) .or-port.current span:after {
+  content: '⟶';
+  font-family: Arial, sans-serif;
+  margin-left: 0.37em;
+  font-weight: 500;
+}
+.or-home:not([data-map='plan']) .or-port.current:is(:hover, :focus-visible) {
+  color: #ffd493;
+}
+.or-home:not([data-map='plan']) .or-port.current:is(:hover, :focus-visible) circle:first-of-type {
+  r: 11;
+  fill: #ffb83c7d;
+}
+@media (max-aspect-ratio: 1/1) {
+  .opening-title button {
+    font-size: clamp(18px, 5.1vw, 27px);
+  }
+  .opening-tools {
+    gap: 0;
+    right: max(3vw, env(safe-area-inset-right));
+  }
+  .or-home[data-menu]:after {
+    background: linear-gradient(0deg, #020713 0, #020713f7 40%, #020713b0 56%, transparent 63%);
+  }
+  .trip-sheet {
+    width: min(64vw, 310px);
+    bottom: max(4.46dvh, env(safe-area-inset-bottom), 16px);
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    font-size: clamp(16px, 2.31dvh, 25px);
+    animation: appear 0.25s both;
+  }
+  .trip-major {
+    font-size: 1.4em;
+    padding-bottom: 0.54em;
+  }
+  .trip-major small {
+    font-size: 0.54em;
+  }
+  .trip-entries {
+    padding: 0.38em 0;
+  }
+  .trip-alts {
+    padding-top: 0.18em;
+  }
+  .trip-alts svg {
+    width: 1.31em;
+    height: 1.31em;
+  }
+  .trip-alts button {
+    margin: 0 !important;
+  }
+  .trip-sheet .or-link {
+    height: clamp(44px, 5.8dvh, 60px);
+  }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .trip-sheet {
+    left: 60%;
+    right: 10%;
+    font-size: clamp(15px, 3.85dvh, 21px);
+    top: 51%;
+  }
+  .trip-major {
+    font-size: 1.27em;
+    padding-bottom: 0.42em;
+  }
+  .trip-major small {
+    font-size: 0.61em;
+    margin-top: 0.21em;
+  }
+  .trip-entries {
+    padding: 0.2em 0;
+  }
+  .trip-alts {
+    padding-top: 0.2em;
+  }
+  .trip-alts svg {
+    width: 1.37em;
+    height: 1.37em;
+  }
+  .opening-tools {
+    right: 8px;
+    top: 8px;
+  }
+  .or-home[data-menu]:after {
+    background: linear-gradient(90deg, transparent 39%, #020713ef 58%);
+  }
+  .trip-sheet .or-link {
+    min-height: 39px;
+    height: clamp(39px, 11dvh, 53px);
+  }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  .trip-sheet {
+    left: 57%;
+    right: 14%;
+  }
+  .trip-major {
+    padding-bottom: 0.21em;
+  }
+}
+@media (max-height: 585px) and (orientation: portrait) {
+  .trip-sheet {
+    bottom: max(env(safe-area-inset-bottom), 9px);
+  }
+  .trip-major {
+    padding-bottom: 0.33em;
+  }
+  .trip-sheet .or-link {
+    min-height: 39px;
+    height: 39px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-sheet {
+    animation: none;
+  }
+}

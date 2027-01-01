@@ -1,0 +1,514 @@
+.directory,
+.destination {
+  position: absolute;
+  inset: 0;
+  background: var(--deep);
+  overflow: hidden;
+}
+.destination {
+  background-image: linear-gradient(90deg, #0009, transparent 49%), var(--bg);
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: appear 0.35s ease-out;
+  isolation: isolate;
+}
+.directory {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(175px, 19%) 1fr;
+  background:
+    radial-gradient(ellipse at 70% -20%, #104557a8, transparent 70%),
+    linear-gradient(#031624eb, #02101bfa),
+    url(/art/orbit-earth.webp) center/cover;
+}
+.directory > header,
+.directory > footer {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  padding: var(--t) var(--r) 1.15rem var(--l);
+  border-bottom: 1px solid var(--edge);
+}
+.directory > header .circle {
+  font-size: 1.25rem;
+  border-radius: 100%;
+  background: #a5dbe916;
+}
+.directory h1 {
+  font-size: 1.65rem;
+  letter-spacing: 0.07em;
+}
+.stat {
+  font-size: 0.93rem;
+  color: var(--gold);
+}
+.search {
+  display: flex;
+  gap: 0.72em;
+  align-items: center;
+  margin-left: auto;
+  background: #010c1694;
+  border: 1px solid #aed7da61;
+  border-radius: 2em;
+  padding: 0 1.2em;
+  width: clamp(254px, 32%, 430px);
+  min-height: 48px;
+}
+.search input {
+  background: none;
+  border: none;
+  width: 100%;
+  outline: 0;
+  user-select: text;
+  font-size: 16px;
+}
+.search input::placeholder {
+  color: #bfe4eb8f;
+}
+.search:focus-within {
+  border-color: var(--cyan);
+}
+.regions,
+.list-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #46838c88 transparent;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+.regions {
+  padding: 1em 0.5em 2em var(--l);
+  border-right: 1px solid var(--edge);
+}
+.regions button {
+  min-height: 48px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.72em 0.8em;
+  border-radius: 0.36em;
+  font-weight: 540;
+  color: #deedef;
+}
+.regions small {
+  width: 1.95em;
+  display: inline-block;
+  opacity: 0.68;
+  font-family: 'DIN Alternate', 'Arial Narrow', sans-serif;
+  font-weight: 580;
+}
+.regions [aria-pressed='true'] {
+  color: var(--gold);
+  font-weight: 730;
+  background: linear-gradient(100deg, #f0991c35, transparent);
+  border-left: 2px solid var(--gold);
+}
+#city-list {
+  padding: 1.72em var(--r) 5em 3vw;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.9rem 1.45rem;
+  align-items: start;
+}
+#city-list h2 {
+  grid-column: 1/-1;
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  letter-spacing: 0.06em;
+  margin: 0.85em 0 0.2em;
+}
+#city-list h2:first-child {
+  margin-top: 0;
+}
+#city-list h2 span {
+  font-family: 'DIN Alternate', sans-serif;
+  color: var(--cyan);
+}
+#city-list h2 i {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #23e3e770, transparent);
+}
+.city-card {
+  padding: 0.55em 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.8em;
+  min-height: 62px;
+  border-bottom: 1px solid #bbfbff1a;
+}
+.city-card i {
+  border-radius: 50%;
+  width: 13px;
+  aspect-ratio: 1;
+  border: 2px solid #66c5c9;
+  flex: none;
+  background: #143844;
+}
+.city-card span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16em;
+  min-width: 0;
+}
+.city-card small {
+  color: #a5c1cc;
+  font-size: 0.8rem;
+  font-weight: 440;
+  letter-spacing: 0.03em;
+}
+.city-card b {
+  font-size: 0.73rem;
+  font-weight: 580;
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.city-card.hero i {
+  border-color: #ffe58f;
+  background: #e4972c;
+  box-shadow: 0 0 9px #ff9b27cc;
+}
+.city-card.open i {
+  background: var(--cyan);
+  border-color: white;
+  box-shadow: 0 0 9px var(--cyan);
+}
+.city-card.open b {
+  color: var(--cyan);
+}
+.empty {
+  grid-column: 1/-1;
+  padding-top: 1rem;
+  color: var(--ivory);
+}
+.directory > footer {
+  font-size: 0.9rem;
+  border-top: 1px solid var(--edge);
+  border-bottom: none;
+  padding: 1em var(--r) max(1em, env(safe-area-inset-bottom)) var(--l);
+}
+.directory footer .icon {
+  color: var(--gold);
+  margin-right: 0.3em;
+}
+.credit {
+  margin-left: auto;
+  font-size: 0.84em;
+  color: #bfd2d9;
+}
+.destination {
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(90deg, #03101df5, #02131fdc 23%, transparent 71%), var(--bg);
+}
+.back {
+  position: absolute;
+  top: var(--t);
+  left: var(--l);
+}
+.place {
+  padding: 2rem 7vw;
+  max-width: 62%;
+  text-shadow: 0 3px 14px #000;
+  animation: slide 0.48s;
+}
+.place h1 {
+  font-size: clamp(34px, 5.8vw, 120px);
+  margin-top: 0.15em;
+  letter-spacing: 0.05em;
+  line-height: 1.19;
+}
+.place h2 {
+  font-size: 1.56em;
+  color: var(--gold);
+  font-weight: 530;
+  margin: 0.2em 0 1.65em;
+}
+.place p,
+.place small {
+  margin-top: 0.78em;
+  display: block;
+  color: var(--ivory);
+}
+.place .icon {
+  margin-right: 0.5em;
+  color: var(--gold);
+}
+.place .eta {
+  margin-top: 2em;
+}
+.place .action {
+  margin-top: 1em;
+  font-size: 1.21em;
+}
+@media (max-aspect-ratio: 11/10) {
+  .header-tools .outline {
+    margin-right: auto;
+  }
+  .place {
+    max-width: 100%;
+    padding-top: 15vh;
+  }
+  .destination {
+    background-image: linear-gradient(0deg, #020d17 5%, #03101d6e 76%), var(--bg);
+    align-items: flex-end;
+  }
+  .place h1 {
+    font-size: 10vw;
+  }
+  .directory {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .directory > header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .directory > header h1 {
+    font-size: 1.4rem;
+  }
+  .stat {
+    margin-left: auto;
+  }
+  .search {
+    width: 100%;
+  }
+  .regions {
+    display: flex;
+    gap: 0.5em;
+    white-space: nowrap;
+    touch-action: pan-x;
+    padding: 0 var(--r) 0 var(--l);
+    border-bottom: 1px solid var(--edge);
+    scrollbar-width: none;
+  }
+  .regions [aria-pressed='true'] {
+    border: 0;
+    border-bottom: 2px solid var(--gold);
+    border-radius: 0;
+  }
+  #city-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    padding: 1.2rem var(--r) 4rem var(--l);
+    gap: 0.6em;
+  }
+  .city-card {
+    gap: 0.46em;
+    align-items: flex-start;
+  }
+  .city-card i {
+    margin-top: 0.29em;
+    width: 11px;
+  }
+  .city-card b {
+    font-size: 11px;
+  }
+  .city-card small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .directory > footer {
+    gap: 0.54em;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+  .credit {
+    font-size: 11px;
+  }
+}
+@media (max-height: 640px) {
+  .place {
+    padding-block: 0.6em;
+  }
+  .place h2 {
+    margin-bottom: 0.66em;
+  }
+  .place .eta {
+    margin-top: 0.73em;
+  }
+  .place h1 {
+    font-size: 10vh;
+  }
+  .place .action {
+    font-size: 1em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .directory > header,
+  .directory > footer {
+    padding-block: 6px;
+  }
+  .directory h1 {
+    font-size: 1.3rem;
+  }
+  .regions {
+    padding-left: 0.4em;
+  }
+  .directory > footer {
+    font-size: 0.82em;
+  }
+  .city-card {
+    min-height: 48px;
+  }
+}
+.tourbook {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(ellipse at 44% -20%, #10495bdb, #041320fa 70%),
+    url(/art/orbit-earth.webp) center/cover;
+}
+.tourbook header {
+  display: flex;
+  align-items: center;
+  gap: 1.23em;
+  margin: var(--t) var(--r) 1.26em var(--l);
+}
+.tourbook h1 {
+  font-size: clamp(21px, 2.2vw, 40px);
+  letter-spacing: 0.07em;
+}
+.tourbook header p {
+  color: #b1d8de;
+  font-size: 0.99rem;
+}
+.tour-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 var(--r) var(--b) var(--l);
+}
+.tour-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 36px);
+  max-width: 1980px;
+  margin: auto;
+}
+.tour {
+  aspect-ratio: 1.94;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffde944c;
+  border-radius: 0.62em;
+  text-align: left;
+  box-shadow: 0 0.6em 2em #0002;
+  background: #112032;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.tour img,
+.tour:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.45s;
+}
+.tour:before {
+  content: '';
+  background: linear-gradient(0deg, #000c18f7 3%, #000d17cc 20%, #000a13a6 36%, transparent 72%);
+  z-index: -1;
+}
+.tour span {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  right: 4%;
+  font-size: 1em;
+  text-shadow: 0 2px 8px #000b;
+}
+.tour span > * {
+  display: block;
+}
+.tour small {
+  color: #ffe099;
+  font-size: 0.86em;
+  letter-spacing: 0.06em;
+}
+.tour b {
+  margin: 0.12em 0;
+  font-size: clamp(17px, 1.71vw, 35px);
+  letter-spacing: 0.08em;
+}
+.tour em {
+  font-style: normal;
+  font-weight: 480;
+  font-size: 0.86em;
+  color: #d5e8eb;
+}
+.tour > .icon {
+  position: absolute;
+  right: 5%;
+  bottom: 23%;
+  color: var(--gold);
+}
+@media (hover: hover) {
+  .tour:hover {
+    border-color: var(--gold);
+  }
+  .tour:hover img {
+    transform: scale(1.065);
+  }
+}
+@media (max-width: 1050px) {
+  .tour-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tour {
+    min-height: 166px;
+  }
+}
+@media (max-width: 640px) {
+  .tourbook header {
+    gap: 0.7em;
+    margin-bottom: 0.85em;
+  }
+  .tourbook header p {
+    font-size: 0.77em;
+    margin-left: auto;
+  }
+  .tour-routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour b {
+    font-size: 21px;
+  }
+  .tour {
+    aspect-ratio: 1.86;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .tourbook header {
+    margin-block: 0.24em;
+  }
+}
+
+.tourbook .tour-episode {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #ffdc98;
+  border-color: #ffd785a8;
+  font-size: 0.93em;
+  padding: 0.52em 1em;
+}
+@media (max-width: 680px) {
+  .tourbook header p {
+    display: none;
+  }
+  .tourbook .tour-episode {
+    font-size: 13px;
+    padding: 0.53em 0.73em;
+  }
+}

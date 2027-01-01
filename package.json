@@ -1,0 +1,47 @@
+{
+  "name": "manhole-travel",
+  "version": "0.13.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "offline": "node scripts/offline.mjs",
+    "offline:portrait": "node scripts/offline.mjs --portrait",
+    "verify:release": "npm run build && npm run offline && npm run offline:portrait && node scripts/check-release.mjs",
+    "check:stations": "node scripts/check-stations.mjs",
+    "test:entry": "node tests/arrival-signs.mjs && node tests/arrival-signs.mjs mobile && node tests/arrival-signs.mjs gentle && node tests/pipe-directions.mjs layout && node tests/pipe-directions.mjs && node tests/pipe-directions.mjs mobile",
+    "test:addresses": "node tests/mexico-entry.mjs && node tests/mexico-entry.mjs mobile && node tests/mexico-entry.mjs pick && node tests/mexico-entry.mjs keyboard && node tests/mexico-entry.mjs gentle && node tests/junction-address.mjs && node tests/junction-address.mjs mobile",
+    "test:addresses:all": "node tests/address-sweep.mjs && node tests/address-sweep.mjs mobile && node tests/address-sweep.mjs wells && node tests/address-sweep.mjs mobile wells",
+    "test:repairs": "node tests/workshop.mjs && node tests/workshop.mjs mobile && node tests/workshop.mjs low && node tests/loop.mjs && node tests/repair-recovery.mjs && node tests/repair-recovery.mjs mobile",
+    "test:descent": "node tests/threshold.mjs && node tests/threshold.mjs mobile && node tests/descent.mjs && node tests/descent.mjs mobile && node tests/descent.mjs early skip && node tests/descent.mjs gentle && node tests/arrival-layout.mjs && node tests/flight-recovery.mjs",
+    "test:atlas": "node tests/orbit.mjs && node tests/atlas.mjs && node tests/express.mjs && node tests/lines.mjs && node tests/line-labels.mjs && node tests/post-layout.mjs && node tests/map-recovery.mjs",
+    "test:atlas:mobile": "node tests/orbit.mjs mobile && node tests/atlas.mjs mobile && node tests/express.mjs mobile && node tests/lines.mjs mobile",
+    "test:portrait": "node tests/portrait-link.mjs && node tests/portrait-link.mjs mobile && node tests/portrait.mjs && node tests/portrait.mjs mobile && node tests/portrait.mjs gentle && node tests/portrait-restore.mjs",
+    "pages": "npm run build && node scripts/pages.mjs",
+    "test:letter": "node tests/letter.mjs",
+    "test:shanghai": "node tests/shanghai-suzhou.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.180.0",
+    "playwright": "^1.55.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "~5.9.3",
+    "vite": "7.3.8"
+  },
+  "description": "井盖旅行社 · 全球管网 | 一只穿轮滑鞋的鼹鼠，540 个城市站点。",
+  "homepage": "https://xianxie6.github.io/manhole-travel/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xianxie6/manhole-travel.git"
+  }
+}

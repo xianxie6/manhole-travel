@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#04131f" />
+    <meta name="description" content="戴上头灯，滑过全球地下管网。在苏州接过橘猫的信，穿过湖底，去西湖边找小白。" />
+    <title>井盖旅行社 · 全球管网</title>
+    <link rel="icon" href="./lid.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="./art/orbit-earth.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <main id="game" aria-label="井盖旅行社">
+      <canvas id="scene" aria-label="三维街景与地下管网"></canvas>
+      <div id="backdrop"></div>
+      <div id="shading"></div>
+      <div id="steering"></div>
+      <div id="hud"></div>
+      <div id="screen"></div>
+      <div id="dialog"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="iris"></div>
+      <div id="boot">
+        <div class="shine-lid"></div>
+        <span>井盖旅行社</span>
+      </div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+    <noscript>请开启 JavaScript 后下井。</noscript>
+  </body>
+</html>

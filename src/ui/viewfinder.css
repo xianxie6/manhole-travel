@@ -1,0 +1,369 @@
+/* This overlay surrounds the live WebGL canvas. It is not part of the PNG. */
+body.photographing :is(#screen, #shading, #backdrop) {
+  visibility: hidden;
+}
+.pause-pane .photo-entry {
+  min-height: 42px;
+  padding-block: 0.64em;
+  align-self: center;
+  color: var(--gold);
+}
+.viewfinder,
+.compose-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.viewfinder {
+  overflow: hidden;
+  color: #fffdf6;
+  text-shadow: 0 1px 4px #050c14c9;
+}
+.compose-surface {
+  cursor: grab;
+}
+.compose-surface:active {
+  cursor: grabbing;
+}
+.compose-head,
+.compose-head strong,
+.compose-tools > div,
+.compose-tools label,
+.compose-actions {
+  display: flex;
+  align-items: center;
+}
+.compose-head,
+.compose-tools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.compose-head {
+  justify-content: space-between;
+  top: 0;
+  padding: var(--t) var(--r) 58px var(--l);
+  background: linear-gradient(#04111bbe, transparent);
+}
+.compose-head strong {
+  gap: 0.76em;
+  font-size: clamp(17px, 1.45vw, 25px);
+  letter-spacing: 0.05em;
+}
+.compose-head .circle {
+  border: 1px solid #ffefd76b;
+  border-radius: 50%;
+  background: #0810176e;
+}
+.compose-tools {
+  bottom: 0;
+  text-align: center;
+  padding: 84px var(--r) var(--b) var(--l);
+  background: linear-gradient(transparent, #03121eca 58%, #020d18f2);
+}
+.compose-tools p {
+  font-size: 0.91em;
+  letter-spacing: 0.07em;
+  color: #f0f2efdd;
+  margin: 0 0 0.9em;
+}
+.compose-tools > div {
+  justify-content: center;
+  gap: clamp(20px, 4vw, 82px);
+}
+.compose-tools label {
+  gap: 0.9em;
+  pointer-events: auto;
+  white-space: nowrap;
+  font-weight: 560;
+  font-size: 0.94em;
+}
+.compose-tools input[type='range'] {
+  width: clamp(84px, 12vw, 228px);
+  height: 36px;
+  accent-color: var(--gold);
+  margin: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.compose-tools output {
+  font-size: 0.96em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  width: 3em;
+  text-align: left;
+}
+.compose-actions {
+  gap: 0.6em;
+}
+.unobstructed :is(.compose-tools, .compose-head) {
+  visibility: hidden;
+}
+@media (max-width: 800px) {
+  .compose-tools > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5em 1em;
+    max-width: 560px;
+    margin: auto;
+  }
+  .compose-tools label {
+    gap: 0.5em;
+    font-size: 13px;
+  }
+  .compose-tools input[type='range'] {
+    width: 0;
+    flex: 1 1 auto;
+    min-width: 44px;
+  }
+  .compose-actions {
+    justify-content: center;
+    grid-column: 1/-1;
+  }
+  .compose-tools p {
+    font-size: 12px;
+    margin-bottom: 0.4em;
+  }
+}
+@media (max-height: 490px) and (min-width: 690px) {
+  .compose-tools p {
+    display: none;
+  }
+  .compose-tools > div {
+    display: flex;
+    gap: 1em;
+    max-width: none;
+  }
+  .compose-tools input[type='range'] {
+    width: 11vw;
+  }
+  .compose-tools label {
+    gap: 0.55em;
+    font-size: 13px;
+  }
+  .compose-tools .action {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 0.6em 0.9em;
+  }
+  .compose-tools {
+    padding-top: 46px;
+  }
+  .pause-pane .photo-entry {
+    grid-column: 1;
+    width: 100%;
+  }
+  .pause-pane .continue {
+    grid-column: 2;
+  }
+}
+@media (max-width: 360px) {
+  .compose-tools output {
+    display: none;
+  }
+}
+
+.compose-head {
+  gap: 0.67em;
+}
+.compose-head strong {
+  min-width: 0;
+}
+.compose-head strong span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compose-head .compose-portrait {
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 0.45em;
+  min-height: 44px;
+  font-size: clamp(14px, 1.07vw, 18px);
+  background: #071522a3;
+  color: #fff1c5;
+  border: 1px solid #ffead773;
+  border-radius: 2em;
+}
+.compose-portrait .icon {
+  color: var(--gold);
+}
+.compose-head .compose-portrait:hover {
+  background: #04151ee8;
+}
+.portrait-view {
+  color: #352922;
+  text-shadow: none;
+}
+.portrait-view :is(.compose-head, .compose-tools) {
+  background: none;
+}
+.portrait-view .compose-head .circle,
+.portrait-view .compose-portrait {
+  filter: none;
+  background: #fffaf299;
+  border: 1px solid #916a4147;
+  color: #392716;
+}
+.portrait-view .compose-head .icon {
+  color: #643820;
+  filter: none;
+}
+.portrait-view .compose-head button:hover {
+  background: #fffcf6de;
+}
+.portrait-view .compose-tools p {
+  color: #554a3e;
+}
+.portrait-view .compose-tools input[type='range'] {
+  accent-color: #824322;
+}
+.portrait-view .compose-tools output {
+  color: #7f3b13;
+}
+.portrait-view .compose-actions .primary {
+  background: #52301e;
+  box-shadow: 0 2px 8px #4b261735;
+  border-color: #8c5729;
+}
+.portrait-view .compose-actions .primary:hover {
+  background: #74462e;
+}
+@media (min-aspect-ratio: 13/10) {
+  .portrait-view .compose-tools {
+    text-align: left;
+  }
+  .portrait-view .compose-tools > div {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 0.05em;
+    max-width: none;
+  }
+  .portrait-view .compose-tools p {
+    font-size: clamp(12px, 0.96vw, 16px);
+    margin-bottom: 0.55em;
+  }
+  .portrait-view .compose-tools label {
+    grid-column: 1;
+  }
+  .portrait-view .compose-actions {
+    grid-column: 2;
+    grid-row: 1/3;
+    justify-self: end;
+  }
+}
+@media (max-aspect-ratio: 1299/1000) {
+  .portrait-view .compose-tools {
+    padding-top: 32px;
+    background: linear-gradient(transparent, #fdf6e9dc 39%, #ede9df);
+  }
+  .portrait-view .compose-head {
+    padding-bottom: 36px;
+    background: linear-gradient(#fdf6e9cd, transparent);
+  }
+}
+@media (max-width: 520px) {
+  .compose-head strong {
+    font-size: 15px;
+    gap: 0.45em;
+  }
+  .compose-head .compose-portrait {
+    padding-inline: 0.8em;
+  }
+  .compose-head {
+    gap: 0.4em;
+  }
+}
+@media (min-aspect-ratio: 13/10) and (max-width: 1000px) {
+  .portrait-view .compose-tools p {
+    display: none;
+  }
+  .portrait-view .compose-tools input[type='range'] {
+    width: 11vw;
+    flex: none;
+  }
+  .portrait-view .compose-actions {
+    gap: 0.36em;
+  }
+  .portrait-view .compose-actions .action {
+    padding: 0.55em 0.77em;
+    min-height: 42px;
+    font-size: 14px;
+  }
+}
+@media (min-aspect-ratio: 13/10) and (max-width: 740px) {
+  .portrait-view .compose-tools output {
+    display: none;
+  }
+  .portrait-view .compose-actions {
+    display: grid;
+    justify-items: end;
+    gap: 0.12em;
+  }
+  .portrait-view .compose-actions .action {
+    padding: 0.53em 0.94em;
+    min-height: 39px;
+  }
+  .portrait-view .compose-tools label {
+    gap: 0.57em;
+  }
+}
+@media (max-width: 365px) {
+  .compose-head .compose-portrait .icon {
+    display: none;
+  }
+}
+
+/* Keep the character picker in the existing title. Native selection works
+   with the keyboard, the iOS wheel and the Android system picker. */
+.portrait-view .compose-head strong {
+  position: relative;
+  min-height: 44px;
+  padding: 0.22em 0.82em 0.22em 0.73em;
+  background: #fffaf299;
+  border-radius: 2em;
+  border: 1px solid #916a4147;
+}
+.portrait-view .compose-head strong::after {
+  content: '';
+  width: 0.37em;
+  height: 0.37em;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg) translate(-0.08em, -0.085em);
+  margin: 0 0.07em 0 0.04em;
+  flex-shrink: 0;
+}
+.compose-subject {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+.portrait-view .compose-head strong:hover {
+  background: #fffcf6de;
+}
+.portrait-view .compose-head strong:focus-within {
+  outline: 2px solid #b65f20;
+  outline-offset: 2px;
+}
+@media (max-width: 440px) {
+  .portrait-view .compose-head strong {
+    font-size: 15px;
+    padding-inline: 0.73em;
+    gap: 0.56em;
+  }
+}
+@media (max-width: 365px) {
+  .portrait-view .compose-head strong .icon {
+    display: none;
+  }
+  .portrait-view .compose-head strong {
+    font-size: 14px;
+  }
+}

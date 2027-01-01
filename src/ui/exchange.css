@@ -1,0 +1,185 @@
+/* The enamel plates are part of the scene. The two projected controls keep
+   native tab focus, assistive labels and thumb-sized touch targets. */
+body[data-exchange] #shading {
+  background: linear-gradient(0deg, #030b1591, transparent 18%, transparent 88%, #00091680);
+}
+body[data-exchange] .location {
+  font-size: clamp(15px, min(1.27vw, 2.8dvh), 24px);
+  letter-spacing: 0.14em;
+  gap: 0.88em;
+}
+body[data-exchange] .location i {
+  width: 1px;
+  height: 1em;
+  background: #f7f6e780;
+  box-shadow: none;
+}
+body[data-exchange] .location .trail {
+  font-size: 0.86em;
+  opacity: 0.84;
+  letter-spacing: 0.05em;
+}
+body[data-exchange] .city-name span:after {
+  content: ' · ' attr(data-well);
+}
+body[data-exchange] .header-tools .circle {
+  background: #030a1533;
+  border: 0;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 4px #01050ac9);
+}
+body[data-exchange] .header-tools .circle:hover {
+  background: #030a1570;
+}
+body[data-exchange] :is(#screen, #hud) {
+  transition: opacity 0.37s;
+}
+body[data-exchange][data-arriving] :is(#screen, #hud) {
+  opacity: 0;
+  visibility: hidden;
+}
+body[data-exchange][data-arriving] :is(#screen, #hud) button {
+  pointer-events: none;
+}
+body[data-exchange][data-arriving] #shading:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #030508;
+  animation: into-light 0.217s ease-out both;
+}
+@keyframes into-light {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.concourse {
+  position: absolute;
+  inset: 0;
+}
+.hall-sign {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 46px;
+  min-width: 60px;
+  border: 0;
+  background: none;
+  border-radius: 3px;
+  transition:
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.concourse h1,
+.hall-sign span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.hall-sign:is(:focus-visible, :hover) {
+  box-shadow: 0 0 17px #ffba5c57;
+  background: #ffe8a709;
+}
+.hall-sign:focus-visible {
+  outline: 2px solid #ffd685;
+  outline-offset: 4px;
+}
+.hall-actions {
+  position: absolute;
+  inset: auto var(--r) var(--b) var(--l);
+  display: flex;
+  gap: clamp(11px, 2.24vw, 46px);
+  padding: 0;
+  align-items: center;
+  color: #fffcf5;
+  font-size: clamp(14px, min(1.22vw, 2.37dvh), 23px);
+}
+.hall-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: center;
+  letter-spacing: 0.074em;
+  gap: 0.5em;
+  font-weight: 560;
+  text-shadow:
+    0 2px 7px #020b14,
+    0 1px 3px #030407;
+  white-space: nowrap;
+}
+.hall-actions button:first-child {
+  color: #ffd696;
+}
+.hall-actions button:hover {
+  color: #ffc055;
+}
+.hall-actions button:last-child {
+  margin-left: auto;
+}
+.hall-actions button .icon {
+  width: 1.24em;
+  height: 1.24em;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.hall-actions kbd {
+  display: none;
+}
+@media (pointer: fine) and (min-width: 1080px) {
+  .hall-actions kbd {
+    display: inline-grid;
+    place-items: center;
+    width: 1.66em;
+    height: 1.66em;
+    font-size: 0.76em;
+    border: 1px solid #f8fcff6b;
+    border-radius: 4px;
+  }
+}
+@media (max-aspect-ratio: 13/10), (max-width: 790px) {
+  .hall-actions {
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(12px, 3.51vw, 17px);
+  }
+  .hall-actions button {
+    gap: 0.37em;
+  }
+  .hall-actions button:last-child {
+    margin: 0;
+  }
+  .hall-actions kbd {
+    display: none;
+  }
+  body[data-exchange] .location {
+    font-size: 16px;
+    gap: 0.47em;
+    max-width: calc(100vw - 142px);
+  }
+  body[data-exchange] .city-name {
+    gap: 0.36em;
+  }
+}
+@media (max-width: 366px) {
+  body[data-exchange] .trail .icon {
+    display: none;
+  }
+  body[data-exchange] .location {
+    font-size: 13px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .hall-actions {
+    font-size: 13px;
+    bottom: max(env(safe-area-inset-bottom), 6px);
+  }
+  .hall-actions button {
+    min-height: 38px;
+  }
+}
